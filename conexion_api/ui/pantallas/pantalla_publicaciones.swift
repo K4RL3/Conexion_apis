@@ -12,34 +12,71 @@ struct PantallaPublicacion: View {
     @Environment(ControladorGeneral.self) var controlador
     
     var body: some View {
-        if( controlador.publicacion == nil){
-            switch(controlador.estado){
-                case .descargando_publicacion:
-                    Text("Descargando los datos")
-                    
-                case .en_espera:
-                    Text("-------")
-                        .onAppear{
-                            controlador
-                                .descargar_publicacion(id: id)
-                        }
+        NavigationStack {
+            ZStack {
+                FondoColor()
                 
-                case .error_en_descarga:
-                    Text("Existe un error en la descarga")
-                default:
-                    Text("Si ves esto, puedes mostrar esta pantalla por una galleta.")
-            }
-        }
-        else {
-            Text("\(controlador.estado)")
-            
-            Text("Publicacion: \(controlador.publicacion?.title ?? "")")
-            
-            ScrollView{
-                VStack{
-                    ForEach(controlador.publicacion?.comentarios ?? [Comentario]()){ comentario in
-                        Text("Comentario: \(comentario.body)")
-                        Text("Escrito por: \(comentario.name)")
+                Group {
+                    
+                    if controlador.publicacion == nil {
+                        
+                        switch(controlador.estado){
+                            
+                        case .descargando_publicacion:
+                            VStack(spacing: 10) {
+                                VistaCarga()
+                                Text("Descargando datos")
+                                    .foregroundStyle(.pink)
+                            }
+                            
+                        case .en_espera:
+                            Text("-------")
+                                .onAppear{
+                                    controlador.descargar_publicacion(id: id)
+                                }
+                            
+                        case .error_en_descarga:
+                            Text("Existe un error en la descarga")
+                                .foregroundStyle(.red)
+                            
+                        default:
+                            Text("que haces aqui?")
+                                .foregroundColor(.white)
+                        }
+                        
+                    } else {
+                        
+                        VStack(spacing: 20) {
+    
+                            
+                            Text("\(controlador.publicacion?.title ?? "")")
+                                .font(.largeTitle)
+                                .bold()
+
+                            
+                            ScrollView {
+                                VStack(spacing: 15) {
+                                    
+                                    ForEach(controlador.publicacion?.comentarios ?? []) { comentario in
+                                        
+                                        VStack(alignment: .leading, spacing: 5) {
+                                            Text(comentario.body)
+                                            Text(comentario.name)
+                                                .font(.caption)
+                                                .foregroundStyle(.pink)
+                                        }
+                                        .padding()
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .background(
+                                            RoundedRectangle(cornerRadius: 15)
+                                                .fill(Color.white.opacity(0.8))
+                                        )
+                                    }
+                                }
+                                .padding()
+                            }
+                        }
+                        .padding()
                     }
                 }
             }

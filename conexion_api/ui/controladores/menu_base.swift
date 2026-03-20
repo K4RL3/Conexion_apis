@@ -21,11 +21,12 @@ struct MenuBase: View {
                 Text("pantalla de perfil")
             }
             Tab("Configuracion", systemImage: "gearshape"){
-                Text("pantalla de config")
+                ConfiguracionesPantalla()
             }
             .badge("!")
         }
     }
+
 }
  
 #Preview {

@@ -18,7 +18,7 @@ struct MenuBase: View {
             .badge(controlador.publicaciones.count)
             
             Tab("Perfil", systemImage: "person.crop.circle"){
-                Text("pantalla de perfil")
+                PerfilPantalla()
             }
             Tab("Configuracion", systemImage: "gearshape"){
                 ConfiguracionesPantalla()

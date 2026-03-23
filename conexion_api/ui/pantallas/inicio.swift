@@ -7,7 +7,6 @@
 
 import SwiftUI
 
-
 struct Inicio: View {
     @Environment(ControladorGeneral.self) var controlador
     
@@ -22,39 +21,42 @@ struct Inicio: View {
                     switch(controlador.estado){
                         
                     case .descargando_publicaciones:
-                        VStack(spacing: 10) {
+                        VStack(spacing: 12) {
                             VistaCarga()
-                            Text("Cargando, por favor espera")
+                            
+                            Text("Cargando publicaciones...")
+                                .font(.headline)
                                 .foregroundStyle(.pink)
                         }
                         
                     case .en_espera:
                         ScrollView {
-                            VStack(spacing: 20) {
+                            VStack(spacing: 16) {
                                 
-                                ForEach(controlador.publicaciones){ publicacion in
+                                ForEach(controlador.publicaciones) { publicacion in
                                     
-                                    NavigationLink{
+                                    NavigationLink {
                                         PantallaPublicacion(id: publicacion.id)
                                     } label: {
-
-                                        Text(publicacion.title)
-                                            .padding()
-                                            .frame(maxWidth: .infinity, alignment: .leading)
-                                            .background(
-                                                RoundedRectangle(cornerRadius: 20)
-                                                    .fill(Color.white.opacity(0.8))
-                                            )
-                                            .overlay(
-                                                RoundedRectangle(cornerRadius: 20)
-                                                    .stroke(Color.white.opacity(0.5), lineWidth: 1)
-                                            )
-
+                                        
+                                        VStack(alignment: .leading, spacing: 8) {
+                                            
+                                            Text(publicacion.title)
+                                                .font(.headline)
+                                                .foregroundStyle(.black)
+                                            
+                                            Text("Ver publicación")
+                                                .font(.caption)
+                                                .foregroundStyle(.pink)
+                                        }
+                                        .padding()
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .background(
+                                            RoundedRectangle(cornerRadius: 18)
+                                                .fill(Color.white)
+                                        )
+                                        .shadow(color: .black.opacity(0.05), radius: 5, x: 0, y: 3)
                                     }
-                                    .simultaneousGesture(TapGesture().onEnded {
-                                        controlador.publicacion = nil
-                                        controlador.descargar_publicacion(id: publicacion.id)
-                                    })
                                 }
                             }
                             .padding()
@@ -63,14 +65,29 @@ struct Inicio: View {
                     case .descargando_publicacion:
                         VStack {
                             VistaCarga()
+                            Text("Cargando publicación...")
+                                .foregroundStyle(.pink)
                         }
                         
                     case .error_en_descarga:
-                        Text("ERROR: Asegúrate de tener wifi!!!")
-                            .foregroundStyle(.red)
+                        VStack(spacing: 10) {
+                            Image(systemName: "wifi.slash")
+                                .font(.largeTitle)
+                                .foregroundStyle(.red)
+                            
+                            Text("Sin conexión a internet")
+                                .foregroundStyle(.red)
+                        }
                     }
                 }
             }
+            
+            // 👇 AQUÍ ESTÁ EL FIX
+            .navigationTitle(controlador.estado == .en_espera ? "Inicio" : "")
+            .navigationBarTitleDisplayMode(.inline)
+        }
+        .onAppear {
+            controlador.descargar_publicaciones()
         }
     }
 }

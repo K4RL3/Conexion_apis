@@ -12,6 +12,7 @@ struct ConfiguracionesPantalla: View {
     @State private var notificaciones = true
     @State private var mostrarAlertaCerrarSesion = false
     
+    
     var body: some View {
         ZStack {
             FondoColor()
@@ -64,6 +65,18 @@ struct ConfiguracionesPantalla: View {
                         }
                     }
                     .padding(.horizontal)
+                    
+                    VStack(spacing: 5) {
+                                Text("Versión 1.0.0")
+                                    .font(.caption)
+                                    .foregroundColor(.gray)
+                                            
+                                Button("Términos y privacidad") {
+                                                
+                                }
+                                .font(.caption)
+                    }
+                    .padding(.top, 20)
                     
                     Spacer()
                 }

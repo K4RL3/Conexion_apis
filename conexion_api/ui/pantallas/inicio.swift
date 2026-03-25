@@ -81,8 +81,6 @@ struct Inicio: View {
                     }
                 }
             }
-            
-            // 👇 AQUÍ ESTÁ EL FIX
             .navigationTitle(controlador.estado == .en_espera ? "Inicio" : "")
             .navigationBarTitleDisplayMode(.inline)
         }

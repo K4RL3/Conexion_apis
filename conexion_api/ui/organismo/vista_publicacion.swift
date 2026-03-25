@@ -19,8 +19,12 @@ struct VistaPublicacion: View {
                             .bold()
                         
                         if let usuario = publicacion.usuario {
-                            minivista_usuario(usuario: usuario)
-                        } else {
+                            NavigationLink{
+                                PantallaUsuario(id: usuario.id)
+                            } label: {
+                                minivista_usuario(usuario: usuario)
+                            }
+                        }else {
                             Text("Usuario no disponible")
                                 .foregroundColor(.gray)
                         }
